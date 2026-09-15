@@ -34,7 +34,7 @@ app.use(globalErrorHandler);
 
 app.get('/', (req, res) => {
   res.json({
-    message: 'User Service is running',
+    message: 'Payment Service is running',
   });
 });
 
