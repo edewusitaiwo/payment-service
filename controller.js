@@ -85,8 +85,18 @@ export const createPayment = catchAsync(async (req, res, next) => {
   // Create Stripe Checkout Session
   const session = await Stripe.checkout.sessions.create({
     payment_method_types: ['card'],
-
     mode: 'payment',
+
+    automatic_tax: { enabled: false },
+
+    payment_method_options: {
+      card: {
+        // setup_future_usage: undefined,
+        request_three_d_secure: 'automatic',
+      },
+    },
+
+    submit_type: 'pay',
 
     line_items: [
       {
