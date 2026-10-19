@@ -25,11 +25,6 @@ app.use(helmet());
 app.use(morgan('dev'));
 app.use(compression());
 
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-});
-
 app.use(globalErrorHandler);
 
 app.get('/', (req, res) => {
